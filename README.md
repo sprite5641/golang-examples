@@ -1,69 +1,54 @@
-# Go Example Code
+# รวมตัวอย่างโค้ด Go (Golang)
 
-This repository contains example code written in Go (Golang) to demonstrate various concepts and techniques. Each example is self-contained and can be used as a starting point for your own Go projects.
+รีโปนี้รวมตัวอย่างโค้ดภาษา Go ตั้งแต่พื้นฐานจนถึงเรื่อง concurrency แต่ละตัวอย่างรันได้แยกกันเป็นไฟล์ของตัวเอง เหมาะสำหรับใช้เรียนรู้หรือเป็นจุดเริ่มต้นของโปรเจกต์คุณเอง
 
-## Table of Contents
+> เป้าหมายของรีโปนี้: **อ่านจบแล้วเขียน Go ได้จริง**
 
-1. [Installation](#installation)
-2. [Go Basics Crash Course](#go-basics-crash-course)
-   - [Hello, World](#hello-world)
-   - [Variables and Types](#variables-and-types)
-   - [Control Flow](#control-flow)
-   - [Functions](#functions)
-   - [Collections: Arrays, Slices, Maps](#collections-arrays-slices-maps)
-   - [Structs and Methods](#structs-and-methods)
-   - [Pointers](#pointers)
-   - [Interfaces](#interfaces)
-   - [Error Handling](#error-handling)
-   - [Packages and Modules](#packages-and-modules)
-3. [How to Run the Examples](#how-to-run-the-examples)
-4. [Examples](#examples)
-   - [Example 1: Goroutines](#example-1-Goroutines)
-   - [Example 2: Channels](#example-2-Channels)
-   - [Example 3: WaitGroup](#example-3-WaitGroup)
-   - [Example 4: SelectStatement](#example-4-SelectStatement)
-   - [Example 5: BufferedChannels](#example-5-BufferedChannels)
-   - [Example 6: Context](#example-6-Context)
-   - [Example 7: Errors](#example-7-Errors)
-   - [Example 8: WorkerPool](#example-8-WorkerPool)
-   - [Example 9: Mutex and Shared State](#example-9-Mutex-and-Shared-State)
-   - [Example 10: Atomic Operations](#example-10-Atomic-Operations)
-   - [Example 11: Rate Limiting with time.Ticker](#example-11-Rate-Limiting-with-time.Ticker)
-   - [Example 12: Defer](#example-12-Defer)
-   - [Example 13: Panic and Recover](#example-13-Panic-and-Recover)
-   - [Example 14: Custom Types and Methods](#example-14-Custom-Types-and-Methods)
-   - [Example 15: JSON Marshaling and Unmarshaling](#example-15-JSON-Marshaling-and-Unmarshaling)
-   - [Example 16: File I/O](#example-16-File-I/O)
-   - [Example 17: Generics](#example-17-Generics)
-5. [Practice Exercises](#practice-exercises)
-6. [Suggested Learning Path](#suggested-learning-path)
-7. [Further Reading](#further-reading)
-8. [Contributing](#contributing)
+## สารบัญ
+
+1. [การติดตั้ง](#การติดตั้ง)
+2. [Go พื้นฐานแบบเร่งรัด](#go-พื้นฐานแบบเร่งรัด)
+   - [โปรแกรมแรก: Hello, World](#โปรแกรมแรก-hello-world)
+   - [ตัวแปรและชนิดข้อมูล](#ตัวแปรและชนิดข้อมูล)
+   - [การควบคุมการทำงาน (Control Flow)](#การควบคุมการทำงาน-control-flow)
+   - [ฟังก์ชัน (Functions)](#ฟังก์ชัน-functions)
+   - [Array, Slice, Map](#array-slice-map)
+   - [Struct และ Method](#struct-และ-method)
+   - [Pointer](#pointer)
+   - [Interface](#interface)
+   - [การจัดการ Error](#การจัดการ-error)
+   - [Package และ Module](#package-และ-module)
+3. [วิธีรันตัวอย่าง](#วิธีรันตัวอย่าง)
+4. [ตัวอย่างทั้งหมด](#ตัวอย่างทั้งหมด)
+5. [โจทย์ฝึกเขียน](#โจทย์ฝึกเขียน)
+6. [แนวทางการเรียน](#แนวทางการเรียน)
+7. [แหล่งเรียนรู้เพิ่มเติม](#แหล่งเรียนรู้เพิ่มเติม)
+8. [การร่วมพัฒนา](#การร่วมพัฒนา)
 9. [License](#license)
 
-## Installation
+## การติดตั้ง
 
-To run the example code, make sure you have Go installed on your system. You can download and install Go from the official website: https://golang.org/
+ก่อนเริ่ม ต้องติดตั้ง Go ลงในเครื่องก่อน ดาวน์โหลดได้จากเว็บไซต์ทางการ: https://golang.org/
 
-Once Go is installed, clone this repository to your local machine using the following command:
+จากนั้น clone รีโปนี้:
 
 ```
 git clone https://github.com/sprite5641/golang-examples.git
 ```
 
-Verify your installation:
+ตรวจว่า Go ติดตั้งสำเร็จแล้ว:
 
 ```
 go version
 ```
 
-## Go Basics Crash Course
+## Go พื้นฐานแบบเร่งรัด
 
-This section gives you the minimum Go knowledge you need to read and write the examples in this repo. If you already know Go, skip ahead to [Examples](#examples).
+ส่วนนี้สรุป Go ให้พอเขียนเองได้ ถ้ารู้พื้นฐานอยู่แล้วข้ามไปดู [ตัวอย่างทั้งหมด](#ตัวอย่างทั้งหมด) ได้เลย
 
-### Hello, World
+### โปรแกรมแรก: Hello, World
 
-Every Go program starts from a `main` function inside a `main` package. Save the following as `hello.go`:
+ทุกโปรแกรม Go เริ่มต้นจากฟังก์ชัน `main` ใน package `main` ลองสร้างไฟล์ `hello.go`:
 
 ```go
 package main
@@ -71,95 +56,103 @@ package main
 import "fmt"
 
 func main() {
-    fmt.Println("Hello, Go!")
+    fmt.Println("สวัสดี Go!")
 }
 ```
 
-Run it:
+สั่งรัน:
 
 ```
 go run hello.go
 ```
 
-### Variables and Types
+**สิ่งที่ควรรู้:**
+- `package main` คือ package พิเศษที่ทำให้คอมไพล์เป็นโปรแกรมที่รันได้
+- `import "fmt"` คือดึง package สำหรับพิมพ์ข้อความ
+- `func main()` คือจุดเริ่มต้นของโปรแกรม
 
-Go is statically typed. You can declare variables explicitly, or let the compiler infer the type with `:=`.
+### ตัวแปรและชนิดข้อมูล
+
+Go เป็นภาษา **statically typed** คือทุกตัวแปรต้องมีชนิดที่แน่นอน แต่ส่วนใหญ่ Go เดาชนิดให้เองได้
 
 ```go
-var name string = "Ada"   // explicit
-var age = 30              // inferred
-city := "Bangkok"         // short form, only inside functions
+var name string = "อาดา"   // ประกาศแบบเต็ม
+var age = 30                // ให้คอมไพเลอร์เดาชนิดเอง (int)
+city := "กรุงเทพ"           // แบบสั้น (ใช้ได้แค่ในฟังก์ชัน)
 
-const Pi = 3.14159        // constants
-
-// Common built-in types:
-// bool, string,
-// int, int8, int16, int32, int64,
-// uint, byte (uint8), rune (int32),
-// float32, float64,
-// complex64, complex128
+const Pi = 3.14159          // ค่าคงที่ ใช้ const
 ```
 
-Zero values are guaranteed: `0` for numbers, `""` for strings, `false` for bools, `nil` for pointers/maps/slices/channels/interfaces.
+**ชนิดข้อมูลที่ใช้บ่อย:**
 
-### Control Flow
+| ชนิด | คำอธิบาย |
+|------|----------|
+| `bool` | true / false |
+| `string` | ข้อความ |
+| `int`, `int64` | จำนวนเต็ม |
+| `float64` | ทศนิยม |
+| `byte` | เหมือน `uint8` (0–255) |
+| `rune` | ตัวอักษร Unicode 1 ตัว |
 
-Go has only `if`, `for`, and `switch` — no `while`, no `do-while`.
+**Zero value:** ถ้าประกาศตัวแปรโดยไม่กำหนดค่า Go จะตั้งค่าเริ่มต้นให้เสมอ
+- ตัวเลข = `0`
+- string = `""`
+- bool = `false`
+- pointer / map / slice = `nil`
+
+### การควบคุมการทำงาน (Control Flow)
+
+Go มีแค่ `if`, `for`, `switch` เท่านั้น **ไม่มี `while` ไม่มี `do-while`**
 
 ```go
-// if (no parentheses, braces required)
+// if — ไม่ต้องใส่วงเล็บ แต่ปีกกาบังคับ
 if age >= 18 {
-    fmt.Println("adult")
+    fmt.Println("ผู้ใหญ่")
 } else if age >= 13 {
-    fmt.Println("teen")
+    fmt.Println("วัยรุ่น")
 } else {
-    fmt.Println("child")
+    fmt.Println("เด็ก")
 }
 
-// for is the only loop
-for i := 0; i < 5; i++ { ... }   // classic
-for x < 10 { x++ }               // while-style
-for { break }                    // infinite
+// for — เป็นลูปเดียวที่มี ใช้แทน while ได้
+for i := 0; i < 5; i++ { ... }   // แบบคลาสสิก
+for x < 10 { x++ }               // ใช้แทน while
+for { break }                    // วนไม่จบจนกว่าจะ break
 
-// range iterates over slice/map/string/channel
+// range — วนผ่าน slice / map / string / channel
 nums := []int{10, 20, 30}
 for index, value := range nums {
     fmt.Println(index, value)
 }
 
-// switch: no fallthrough by default
+// switch — ไม่ตกเคสต่อโดยอัตโนมัติ ไม่ต้องใส่ break
 switch day {
-case "Sat", "Sun":
-    fmt.Println("weekend")
+case "เสาร์", "อาทิตย์":
+    fmt.Println("วันหยุด")
 default:
-    fmt.Println("weekday")
+    fmt.Println("วันทำงาน")
 }
 ```
 
-### Functions
+### ฟังก์ชัน (Functions)
 
-Functions can return multiple values — Go uses this everywhere for `(result, error)` pairs.
+จุดเด่นของ Go คือฟังก์ชัน **คืนค่าได้หลายค่า** ส่วนใหญ่จะใช้คู่กับ `error`
 
 ```go
+// ฟังก์ชันธรรมดา
 func add(a, b int) int {
     return a + b
 }
 
+// คืนค่า 2 ค่า: ผลลัพธ์ + error
 func divide(a, b float64) (float64, error) {
     if b == 0 {
-        return 0, fmt.Errorf("divide by zero")
+        return 0, fmt.Errorf("หารด้วยศูนย์ไม่ได้")
     }
     return a / b, nil
 }
 
-// Named return values + naked return
-func split(sum int) (x, y int) {
-    x = sum * 4 / 9
-    y = sum - x
-    return
-}
-
-// Variadic
+// ฟังก์ชันรับจำนวน argument ไม่จำกัด (variadic)
 func sum(nums ...int) int {
     total := 0
     for _, n := range nums {
@@ -167,31 +160,38 @@ func sum(nums ...int) int {
     }
     return total
 }
+
+sum(1, 2, 3)         // 6
+sum(1, 2, 3, 4, 5)   // 15
 ```
 
-### Collections: Arrays, Slices, Maps
+### Array, Slice, Map
 
+**Array** ขนาดคงที่ ใช้ไม่ค่อยบ่อย
 ```go
-// Array (fixed length, rarely used directly)
 var arr [3]int = [3]int{1, 2, 3}
-
-// Slice (dynamic, what you'll use 95% of the time)
-nums := []int{1, 2, 3}
-nums = append(nums, 4, 5)
-first := nums[0]
-sub   := nums[1:3]   // [2 3]
-fmt.Println(len(nums), cap(nums))
-
-// Map
-ages := map[string]int{"Ada": 30, "Bob": 25}
-ages["Cy"] = 40
-v, ok := ages["Bob"]   // ok == true if key exists
-delete(ages, "Ada")
 ```
 
-### Structs and Methods
+**Slice** ขนาดยืดหยุ่น (ใช้บ่อยที่สุด ~95%)
+```go
+nums := []int{1, 2, 3}
+nums = append(nums, 4, 5)   // เพิ่มสมาชิก
+first := nums[0]            // อ่านสมาชิกตัวแรก
+sub   := nums[1:3]          // หั่นเอาเฉพาะบางส่วน [2, 3]
+fmt.Println(len(nums))      // ความยาว
+```
 
-Go has no classes. Group data with `struct`, attach behavior with methods.
+**Map** เก็บข้อมูลแบบ key-value
+```go
+ages := map[string]int{"อาดา": 30, "บอบ": 25}
+ages["ซีเอ"] = 40            // เพิ่ม
+v, ok := ages["บอบ"]        // ok = true ถ้า key มีจริง
+delete(ages, "อาดา")        // ลบ
+```
+
+### Struct และ Method
+
+Go ไม่มีคลาส แต่ใช้ `struct` รวมข้อมูล แล้วเขียน method แยกต่างหาก
 
 ```go
 type User struct {
@@ -199,38 +199,41 @@ type User struct {
     Age  int
 }
 
-// Method with value receiver
+// method แบบ value receiver — ใช้สำเนาของ struct (แก้ไม่ได้)
 func (u User) Greet() string {
-    return "Hi, I'm " + u.Name
+    return "สวัสดี ฉันคือ " + u.Name
 }
 
-// Method with pointer receiver (can mutate)
+// method แบบ pointer receiver — ใช้ตัวจริง (แก้ไขได้)
 func (u *User) Birthday() {
     u.Age++
 }
 
-u := User{Name: "Ada", Age: 30}
-fmt.Println(u.Greet())
+u := User{Name: "อาดา", Age: 30}
+fmt.Println(u.Greet())  // สวัสดี ฉันคือ อาดา
 u.Birthday()
+fmt.Println(u.Age)      // 31
 ```
 
-Use a pointer receiver when the method needs to modify the receiver, or when the struct is large.
+**กฎจำง่าย:** ถ้า method ต้องแก้ค่าใน struct → ใช้ pointer receiver (`*User`)
 
-### Pointers
+### Pointer
+
+Pointer คือ "ตำแหน่งในหน่วยความจำ" ของตัวแปร
 
 ```go
 x := 10
-p := &x        // pointer to x
-fmt.Println(*p) // dereference -> 10
-*p = 20
-fmt.Println(x)  // 20
+p := &x          // & = เอา address ของ x
+fmt.Println(*p)  // * = เอาค่าที่ pointer ชี้อยู่ → 10
+*p = 20          // แก้ค่าผ่าน pointer
+fmt.Println(x)   // 20 (x เปลี่ยนตามไปด้วย)
 ```
 
-No pointer arithmetic. `nil` is the zero value for pointers.
+Go ไม่มี pointer arithmetic แบบ C ปลอดภัยกว่ามาก
 
-### Interfaces
+### Interface
 
-Interfaces are satisfied implicitly — no `implements` keyword. If a type has the required methods, it satisfies the interface.
+Interface ใน Go **ไม่ต้องประกาศว่า "implements"** — ถ้า type มี method ครบ ก็ใช้แทนได้ทันที
 
 ```go
 type Stringer interface {
@@ -239,6 +242,7 @@ type Stringer interface {
 
 type Point struct{ X, Y int }
 
+// Point มี method String() → ใช้แทน Stringer ได้เลย
 func (p Point) String() string {
     return fmt.Sprintf("(%d, %d)", p.X, p.Y)
 }
@@ -247,18 +251,17 @@ func print(s Stringer) {
     fmt.Println(s.String())
 }
 
-print(Point{1, 2}) // works because Point has String()
+print(Point{1, 2})  // (1, 2)
 ```
 
-The empty interface `interface{}` (or `any` in Go 1.18+) holds any value.
+`interface{}` หรือ `any` (Go 1.18+) = รับค่าอะไรก็ได้
 
-### Error Handling
+### การจัดการ Error
 
-Go uses explicit return values, not exceptions.
+Go **ไม่มี exception** ใช้การคืนค่า error ตรง ๆ แทน
 
 ```go
 import (
-    "errors"
     "fmt"
     "os"
 )
@@ -274,183 +277,188 @@ func readConfig(path string) ([]byte, error) {
 func main() {
     data, err := readConfig("config.json")
     if err != nil {
-        fmt.Println("error:", err)
+        fmt.Println("เกิดข้อผิดพลาด:", err)
         return
     }
     fmt.Println(string(data))
 }
-
-// Sentinel errors
-var ErrNotFound = errors.New("not found")
 ```
 
-The idiomatic pattern is:
+**Pattern ที่จะเจอบ่อยที่สุดใน Go:**
 
 ```go
 result, err := doSomething()
 if err != nil {
-    // handle error
+    // จัดการ error
 }
+// ใช้ result ต่อ
 ```
 
-`panic` is for unrecoverable bugs only — see [Example 13](#example-13-Panic-and-Recover).
+> `panic` ใช้เฉพาะตอนที่โปรแกรมเจอบั๊กร้ายแรงและกู้ไม่ได้ ดู [ตัวอย่าง 13](#13-panic-and-recover)
 
-### Packages and Modules
+### Package และ Module
 
-Every `.go` file starts with a `package` declaration. Group related files in a folder = one package. Use Go modules to manage dependencies:
+ทุกไฟล์ `.go` ต้องเริ่มด้วย `package <ชื่อ>` ไฟล์ในโฟลเดอร์เดียวกัน = package เดียวกัน
+
+จัดการ dependency ด้วย Go Modules:
 
 ```
-go mod init github.com/yourname/yourproject
-go get github.com/some/dependency
-go mod tidy
+go mod init github.com/yourname/yourproject   # เริ่มโปรเจกต์ใหม่
+go get github.com/some/dependency             # ติดตั้ง package
+go mod tidy                                    # เคลียร์ dependency ที่ไม่ใช้
 ```
 
-Identifiers starting with an **uppercase** letter are exported (public). Lowercase names are package-private.
+**กฎสำคัญ:** ชื่อขึ้นต้นด้วย **ตัวพิมพ์ใหญ่** = ใช้นอก package ได้ (public)
+ชื่อขึ้นต้นด้วยตัวพิมพ์เล็ก = ใช้ได้แค่ใน package เดียวกัน (private)
 
-## How to Run the Examples
+```go
+func PublicFunc()  { ... }   // เรียกจากข้างนอกได้
+func privateFunc() { ... }   // ใช้ได้แค่ใน package นี้
+```
 
-Each example folder contains a self-contained `main.go`. To run any example:
+## วิธีรันตัวอย่าง
+
+แต่ละโฟลเดอร์มีไฟล์ `main.go` ที่รันได้เลย
 
 ```
 cd 01-Goroutines
 go run main.go
 ```
 
-Or build a binary:
+หรือถ้าจะ build เป็นไฟล์ binary:
 
 ```
 go build -o app main.go
 ./app
 ```
 
-Useful commands while learning:
+**คำสั่งที่ควรรู้ตอนเริ่มฝึก:**
 
-```
-go fmt ./...      # auto-format all code
-go vet ./...      # static analysis to catch suspicious code
-go test ./...     # run tests
-go doc fmt.Println  # show docs for any symbol
-```
+| คำสั่ง | ใช้ทำอะไร |
+|--------|-----------|
+| `go run main.go` | รันโปรแกรม |
+| `go build` | คอมไพล์เป็น binary |
+| `go fmt ./...` | จัดรูปแบบโค้ดให้สวย |
+| `go vet ./...` | ตรวจหาข้อผิดพลาดที่อาจเกิด |
+| `go test ./...` | รันเทส |
+| `go doc fmt.Println` | ดูเอกสารของฟังก์ชัน |
 
-## Examples
+## ตัวอย่างทั้งหมด
 
-This repository contains the following examples:
+### 1. Goroutines
 
-### Example 1: Goroutines
+สอนการสร้าง goroutine เพื่อทำงานหลายอย่างพร้อมกัน รวมถึงการส่งค่าเข้า goroutine และรอให้ทำงานเสร็จ
 
-This example demonstrates how to use goroutines to perform concurrent operations. It includes examples of creating goroutines, passing arguments to goroutines, and waiting for goroutines to finish.
+### 2. Channels
 
-### Example 2: Channels
+สอนใช้ channel ในการสื่อสารระหว่าง goroutine ทั้งการสร้าง ส่งค่า และรับค่า
 
-This example demonstrates how to use channels to communicate between goroutines. It includes examples of creating channels, sending values to channels, and receiving values from channels.
+### 3. WaitGroup
 
-### Example 3: WaitGroup
+สอนใช้ `sync.WaitGroup` เพื่อรอให้ goroutine หลายตัวทำงานเสร็จก่อนปิดโปรแกรม
 
-This example demonstrates how to use a WaitGroup to wait for goroutines to finish. It includes examples of creating a WaitGroup, adding goroutines to a WaitGroup, and waiting for goroutines to finish.
+### 4. Select Statement
 
-### Example 4: SelectStatement
+สอนใช้ `select` เพื่อรับค่าจากหลาย channel พร้อมกัน
 
-This example demonstrates how to use a select statement to receive values from multiple channels. It includes examples of creating channels, sending values to channels, and receiving values from channels.
+### 5. Buffered Channels
 
-### Example 5: BufferedChannels
+สอนใช้ channel ที่มี buffer เพื่อให้ส่งค่าได้หลายตัวก่อนรับ
 
-This example demonstrates how to use buffered channels to send and receive multiple values. It includes examples of creating buffered channels, sending values to buffered channels, and receiving values from buffered channels.
+### 6. Context
 
-### Example 6: Context
+สอนใช้ `context.Context` เพื่อยกเลิกการทำงาน หรือกำหนด timeout ของ goroutine
 
-This example demonstrates how to use a context to cancel goroutines. It includes examples of creating a context, passing a context to goroutines, and canceling goroutines.
+### 7. Errors
 
-### Example 7: Errors
+สอนสร้าง error ตรวจสอบ และจัดการ error ตามแนวทาง idiomatic ของ Go
 
-This example demonstrates how to use errors to handle unexpected conditions. It includes examples of creating errors, checking for errors, and handling errors.
+### 8. Worker Pool
 
-### Example 8: WorkerPool
+สอนสร้าง worker pool เพื่อกระจายงานให้ goroutine ทำพร้อมกันแบบจำกัดจำนวน
 
-This example demonstrates how to use a worker pool to perform concurrent operations. It includes examples of creating a worker pool, adding tasks to a worker pool, and waiting for tasks to finish.
+### 9. Mutex และ Shared State
 
+สอนใช้ `sync.Mutex` ป้องกัน data race เวลามีหลาย goroutine แก้ค่าตัวแปรร่วมกัน
 
-### Example 9: Mutex and Shared State
+### 10. Atomic Operations
 
-This example demonstrates how to use a mutex to protect shared resources from concurrent access. It includes examples of creating a mutex, using the mutex to protect critical sections of code, and avoiding race conditions.
+สอนใช้ `sync/atomic` ในการอัปเดตตัวแปรร่วมแบบเร็วและปลอดภัย โดยไม่ต้องใช้ mutex
 
-### Example 10: Atomic Operations
+### 11. Rate Limiting (time.Ticker)
 
-This example demonstrates how to use atomic operations to perform safe and efficient updates to shared variables without the need for locks.
+สอนใช้ `time.Ticker` จำกัดความถี่ของการทำงาน เช่น ไม่ให้เรียก API เกิน N ครั้งต่อวินาที
 
-### Example 11: Rate Limiting with time.Ticker
+### 12. Defer
 
-This example demonstrates how to use a ticker to limit the rate of execution of certain operations.
+สอนใช้ `defer` เพื่อสั่งให้โค้ดทำงานตอนที่ฟังก์ชันจบ เหมาะกับการปิดไฟล์ ปิด connection
 
-### Example 12: Defer
+### 13. Panic and Recover
 
-This example demonstrates how to use the defer statement to ensure that a function call is executed when the surrounding function exits, regardless of the control flow.
+สอนใช้ `panic` กับ `recover` จัดการเหตุการณ์ผิดปกติแบบรุนแรง
 
-### Example 13: Panic and Recover
+### 14. Custom Types and Methods
 
-This example demonstrates how to use the panic and recover mechanisms to handle exceptional situations gracefully.
+สอนสร้าง type ของตัวเอง พร้อม method
 
-### Example 14: Custom Types and Methods
+### 15. JSON Marshaling and Unmarshaling
 
-This example demonstrates how to define custom types and methods on them.
+สอนแปลง struct เป็น JSON และแปลง JSON กลับเป็น struct
 
-### Example 15: JSON Marshaling and Unmarshaling
+### 16. File I/O
 
-This example demonstrates how to marshal Go structs into JSON and unmarshal JSON into Go structs.
+สอนอ่านและเขียนไฟล์ใน Go
 
-### Example 16: File I/O
+### 17. Generics
 
-This example demonstrates how to read and write files in Go.
+สอนเขียนฟังก์ชันแบบ generic ด้วย type parameter (Go 1.18+)
 
-### Example 17: Generics
+## โจทย์ฝึกเขียน
 
-This example demonstrates how to use generic in Go.
+ลองเขียนเองก่อน แล้วค่อยเปิดดู example ที่เกี่ยวข้อง แต่ละข้อใช้โค้ดประมาณ 20–60 บรรทัด
 
-## Practice Exercises
+1. **FizzBuzz** — พิมพ์เลข 1 ถึง 100 ถ้าหารด้วย 3 ลงตัวพิมพ์ `Fizz` หาร 5 ลงตัวพิมพ์ `Buzz` หารทั้ง 3 และ 5 ลงตัวพิมพ์ `FizzBuzz` *(ใช้: for, if)*
+2. **นับคำ** — รับ string เข้ามา คืน `map[string]int` ที่บอกว่าแต่ละคำปรากฏกี่ครั้ง *(ใช้: strings.Fields, map, range)*
+3. **กลับ slice** — เขียน `func Reverse[T any](s []T) []T` คืน slice ที่ลำดับกลับด้าน *(ใช้: generics — ดูตัวอย่าง 17)*
+4. **หารปลอดภัย** — เขียน `func Divide(a, b float64) (float64, error)` ถ้า `b == 0` ให้คืน error *(ใช้: errors — ดูตัวอย่าง 7)*
+5. **บัญชีธนาคาร** — สร้าง `type Account struct` มี method `Deposit`, `Withdraw`, `Balance` ถ้า `Withdraw` แล้วเงินติดลบให้คืน error *(ใช้: struct, method — ดูตัวอย่าง 14)*
+6. **ดาวน์โหลดพร้อมกัน** — รับ URL หลายตัว ดาวน์โหลดพร้อมกันด้วย goroutine + WaitGroup แล้วพิมพ์ status code *(ใช้: ตัวอย่าง 1, 3)*
+7. **Producer/Consumer** — goroutine หนึ่งส่งเลข 1–10 เข้า channel อีก goroutine รับมาพิมพ์ อย่าลืม close channel *(ใช้: ตัวอย่าง 2)*
+8. **Worker pool** — สร้าง worker `N` ตัว อ่านงานจาก channel ทำเสร็จส่งผลลัพธ์ออกอีก channel *(ใช้: ตัวอย่าง 8)*
+9. **โหลด config จาก JSON** — สร้าง `Config` struct อ่านไฟล์ `config.json` แล้ว unmarshal เข้า struct *(ใช้: ตัวอย่าง 15, 16)*
+10. **Rate-limited API caller** — เรียก API หลายตัว แต่จำกัดไม่เกิน N ครั้งต่อวินาที *(ใช้: ตัวอย่าง 11)*
 
-Try these on your own — read the relevant example only after attempting. Each one should fit in 20–60 lines.
+## แนวทางการเรียน
 
-1. **FizzBuzz** — Print 1 to 100. Replace multiples of 3 with `Fizz`, multiples of 5 with `Buzz`, multiples of both with `FizzBuzz`. *(uses: for, if, fmt)*
-2. **Word counter** — Read a string and return a `map[string]int` counting how often each word appears. *(uses: strings.Fields, map, range)*
-3. **Reverse a slice** — Write `func Reverse[T any](s []T) []T` that returns a new reversed slice. *(uses: generics, slices — see Example 17)*
-4. **Safe divider** — Write `func Divide(a, b float64) (float64, error)` that returns an error when `b == 0`. *(uses: errors — see Example 7)*
-5. **Bank account** — Define a `type Account struct` with `Deposit`, `Withdraw`, and `Balance` methods. Make `Withdraw` return an error if the balance would go negative. *(uses: structs, methods, errors — see Example 14)*
-6. **Concurrent downloader** — Given a `[]string` of URLs, fetch each one concurrently using goroutines and a `sync.WaitGroup`, and print the status code of each. *(uses: goroutines, WaitGroup — see Examples 1 & 3)*
-7. **Producer/Consumer** — One goroutine sends integers 1..10 into a channel; another reads and prints them. Close the channel correctly. *(uses: channels — see Example 2)*
-8. **Worker pool** — Spawn `N` workers that read jobs from a channel, do some work, and write results to another channel. *(uses: worker pool — see Example 8)*
-9. **JSON config loader** — Define a `Config` struct, read `config.json` from disk, and unmarshal it. *(uses: encoding/json, os — see Examples 15 & 16)*
-10. **Rate-limited API caller** — Make calls to a list of URLs but limit yourself to N requests per second. *(uses: time.Ticker — see Example 11)*
+ถ้าเพิ่งเริ่ม Go แนะนำเรียงตามนี้:
 
-## Suggested Learning Path
+1. **พื้นฐาน** → อ่าน [Go พื้นฐานแบบเร่งรัด](#go-พื้นฐานแบบเร่งรัด) แล้วทำโจทย์ 1, 2, 3
+2. **Error และ type** → ตัวอย่าง 7, 12, 13, 14 → โจทย์ 4, 5
+3. **จัดการข้อมูล** → ตัวอย่าง 15, 16, 17 → โจทย์ 9
+4. **Concurrency พื้นฐาน** → ตัวอย่าง 1, 2, 3 → โจทย์ 6, 7
+5. **Concurrency ขั้นสูง** → ตัวอย่าง 4, 5, 6, 8 → โจทย์ 8
+6. **Synchronization และ performance** → ตัวอย่าง 9, 10, 11 → โจทย์ 10
 
-If you're new to Go, we recommend tackling the examples in this order:
+จบแล้วน่าจะเขียน CLI tool, HTTP server เล็ก ๆ หรือ pipeline แบบ concurrent ได้ด้วยตัวเอง
 
-1. **Foundations** → Read the [Go Basics Crash Course](#go-basics-crash-course), then do exercises 1, 2, 3.
-2. **Errors & types** → Examples 7, 12, 13, 14. Then exercises 4, 5.
-3. **Working with data** → Examples 15, 16, 17. Then exercise 9.
-4. **Concurrency basics** → Examples 1, 2, 3. Then exercises 6, 7.
-5. **Concurrency in depth** → Examples 4, 5, 6, 8. Then exercise 8.
-6. **Synchronization & performance** → Examples 9, 10, 11. Then exercise 10.
+## แหล่งเรียนรู้เพิ่มเติม
 
-After finishing, you should be comfortable building a small CLI tool, a simple HTTP server, or a concurrent data-processing pipeline.
+- [A Tour of Go](https://go.dev/tour/) — เว็บ tutorial ทางการ มีเขียนโค้ดในบราวเซอร์ได้เลย
+- [Effective Go](https://go.dev/doc/effective_go) — แนะนำการเขียน Go แบบ idiomatic
+- [Go by Example](https://gobyexample.com/) — ตัวอย่างโค้ดสั้น ๆ รันได้
+- [Go Specification](https://go.dev/ref/spec) — เอกสารอ้างอิงภาษา
+- [Standard library docs](https://pkg.go.dev/std) — เอกสาร package มาตรฐาน
 
-## Further Reading
+## การร่วมพัฒนา
 
-- [A Tour of Go](https://go.dev/tour/) — official interactive tutorial
-- [Effective Go](https://go.dev/doc/effective_go) — idiomatic style guide
-- [Go by Example](https://gobyexample.com/) — short runnable snippets
-- [The Go Programming Language Specification](https://go.dev/ref/spec) — reference
-- [Standard library docs](https://pkg.go.dev/std)
+อยากร่วมพัฒนารีโปนี้ ทำตามขั้นตอนนี้:
 
-## Contributing
-
-If you would like to contribute to this project, you can follow these steps:
-
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix.
-3. Make your changes and commit them.
-4. Push your changes to your fork.
-5. Submit a pull request.
+1. Fork รีโป
+2. สร้าง branch ใหม่สำหรับฟีเจอร์หรือ bug fix ที่จะแก้
+3. แก้โค้ดและ commit
+4. Push ขึ้น fork ของคุณ
+5. ส่ง Pull Request
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Feel free to use the code in this repository as a reference or starting point for your own Go projects.
+โปรเจกต์นี้ใช้ [MIT License](LICENSE) สามารถนำโค้ดไปใช้อ้างอิงหรือเป็นจุดเริ่มต้นของโปรเจกต์ตัวเองได้
